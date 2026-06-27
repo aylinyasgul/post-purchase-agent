@@ -1,0 +1,15 @@
+# Never share your real API key
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Local debug screenshots
+Screenshot*.png
+
+# Assignment report — kept local, not published
+Report.docx
