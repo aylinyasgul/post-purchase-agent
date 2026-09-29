@@ -1,9 +1,8 @@
 # Post-Purchase Personalization Agent — Luxury E-Commerce
 
-An AI-powered marketing agent that generates a personalized **post-purchase email**
-for each customer, adapting tone, cross-sell strategy, and exclusivity signalling
-to the customer's segment — instead of sending the same templated "thank you for
-your order" to everyone.
+A Python agent (Claude API) that writes a different **post-purchase email** for new,
+loyal and VIP customers, with a second model checking each draft against brand rules,
+instead of sending everyone the same "thank you for your order" template.
 
 Built for the *Big Data & Artificial Intelligence in Marketing* individual
 assignment (Option 2 — Hands-On Applied Project).
