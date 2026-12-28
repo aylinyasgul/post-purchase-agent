@@ -39,7 +39,7 @@ def test_email_is_shown(monkeypatch, button):
     use_model(monkeypatch, lambda **_: SimpleNamespace(content=[SimpleNamespace(text=reply)]))
     app = click(button)
     assert not app.error
-    assert any("Test body" in m.value for m in app.markdown)
+    assert "Test body" in " ".join(str(e.proto.body) for e in app.get("html"))
 
 
 @pytest.mark.parametrize("button", BUTTONS)
