@@ -7,6 +7,8 @@ instead of sending everyone the same "thank you for your order" template.
 Built for the *Big Data & Artificial Intelligence in Marketing* individual
 assignment (Option 2 — Hands-On Applied Project).
 
+![The app showing how the agent plans for new, loyal and VIP customers](docs/app-screenshot.png)
+
 > **Disclaimer.** This is an **academic prototype** built for a university
 > assignment. **Mytheresa** is referenced purely as an *illustrative example* of a
 > luxury e-commerce retailer; this project is **not affiliated with, endorsed by,
@@ -72,8 +74,8 @@ just run `export ANTHROPIC_API_KEY=sk-ant-...` in your terminal.)
 ```bash
 streamlit run app.py
 ```
-Then choose a segment and product in the sidebar and click **Generate Email**, or
-**Compare All Segments** to see all three side by side. The app also shows the live
+Then choose a customer type and product and click **Write the email**, or **Compare all three
+types** to see them side by side. Each customer's plan is shown even without an API key. The app also shows the live
 agent trace (Observe → Plan → Act → Generate → Reflect) and the brand-review verdict.
 
 ### 3b. Or run from the command line

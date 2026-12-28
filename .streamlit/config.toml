@@ -1,0 +1,24 @@
+[server]
+enableStaticServing = true
+
+[theme]
+primaryColor = "#5B2A42"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3EFF2"
+textColor = "#241A20"
+linkColor = "#5B2A42"
+borderColor = "#DCD2D8"
+baseRadius = "2px"
+font = "Jost, sans-serif"
+
+[[theme.fontFaces]]
+family = "Jost"
+url = "app/static/jost-latin-wght-normal.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Cormorant Garamond"
+url = "app/static/cormorant-garamond-latin-wght-normal.woff2"
+weight = "300 700"
+style = "normal"
