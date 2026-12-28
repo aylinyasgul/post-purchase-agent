@@ -8,6 +8,9 @@ Run:
     streamlit run app.py
 """
 
+import os
+
+import anthropic
 import streamlit as st
 from agent import plan, gather_context, generate_email, reflect
 
@@ -452,6 +455,22 @@ def run_customer(customer: dict):
     return subject, body
 
 
+def explain_api_error(exc: anthropic.APIError) -> str:
+    if isinstance(exc, anthropic.AuthenticationError):
+        return "Anthropic rejected the API key. Check ANTHROPIC_API_KEY and try again."
+    if isinstance(exc, anthropic.RateLimitError):
+        return "The API is rate limited right now. Please try again in a minute."
+    return "The email could not be generated. Please try again in a minute."
+
+
+if (single_btn or compare_btn) and not os.getenv("ANTHROPIC_API_KEY"):
+    st.info(
+        "This demo needs an Anthropic API key. Add ANTHROPIC_API_KEY to a .env file, "
+        "or to the app's secrets on Streamlit Cloud. See the README for the steps."
+    )
+    st.stop()
+
+
 # ---------------------------------------------------------------------------
 # Single email mode
 # ---------------------------------------------------------------------------
@@ -466,7 +485,11 @@ if single_btn:
 
     with left:
         st.markdown('<p class="section-heading">Agent Trace</p>', unsafe_allow_html=True)
-        subject, body = run_customer(customer)
+        try:
+            subject, body = run_customer(customer)
+        except anthropic.APIError as exc:
+            st.error(explain_api_error(exc))
+            st.stop()
 
     with right:
         st.markdown('<p class="section-heading">Email Preview</p>', unsafe_allow_html=True)
@@ -480,6 +503,7 @@ elif compare_btn:
     segments   = ["new", "loyal", "VIP"]
     seg_labels = SEGMENT_LABELS
     results    = {}
+    error      = None
 
     st.markdown('<p class="section-heading">Running agent across all three segments</p>',
                 unsafe_allow_html=True)
@@ -491,8 +515,15 @@ elif compare_btn:
             "purchase_value": spend, "last_purchase_date": date,
         }
         with st.expander(f"{seg_labels[seg]}  ·  agent trace", expanded=False):
-            subject, body = run_customer(customer)
-            results[seg] = (subject, body)
+            try:
+                results[seg] = run_customer(customer)
+            except anthropic.APIError as exc:
+                error = explain_api_error(exc)
+                break
+
+    if error:
+        st.error(error)
+        st.stop()
 
     st.markdown('<hr style="border-top:1px solid #e8e5de;margin:28px 0 20px 0;">', unsafe_allow_html=True)
     st.markdown('<p class="section-heading">Side-by-side email comparison</p>', unsafe_allow_html=True)

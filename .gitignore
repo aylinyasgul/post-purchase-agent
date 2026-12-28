@@ -13,3 +13,6 @@ Screenshot*.png
 
 # Assignment report — kept local, not published
 Report.docx
+
+# Tests
+.pytest_cache/
